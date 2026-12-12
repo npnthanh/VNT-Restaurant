@@ -69,44 +69,7 @@ class NotificationController extends Controller
             ];
         });
 
-        $contacts = DB::table('contact')
-            ->select(
-                'contact.id',
-                'contact.name',
-                'contact.subject',
-                'contact.status',
-                'contact.created_at'
-            )
-            ->orderByDesc('contact.id')
-            ->limit($limit)
-            ->get();
-
-        $contactItems = $contacts->map(function ($contact) {
-            $timeText = '';
-            $timeSort = 0;
-            if (!empty($contact->created_at)) {
-                $timeParsed = Carbon::parse($contact->created_at);
-                $timeText = $timeParsed->format('H:i d/m/Y');
-                $timeSort = $timeParsed->getTimestamp();
-            }
-
-            $contactName = $contact->name ?: 'Khách hàng';
-            $contactSubject = $contact->subject ?: 'Liên hệ';
-
-            return [
-                'id' => (int) $contact->id,
-                'type' => 'contact',
-                'title' => 'Bạn có liên hệ mới',
-                'message' => trim($contactName . ' • ' . $contactSubject),
-                'time' => $timeText,
-                'status' => $contact->status,
-                'url' => url('/pos/contact'),
-                'sort_time' => $timeSort,
-            ];
-        });
-
         $items = $bookingItems
-            ->concat($contactItems)
             ->sortByDesc('sort_time')
             ->take($limit)
             ->values()
@@ -115,12 +78,13 @@ class NotificationController extends Controller
                 return $item;
             });
 
+        // 'contact' stays at 0 so the notification script keeps its expected shape.
         $latestIds = [
             'booking' => (int) ($bookings->max('id') ?? 0),
-            'contact' => (int) ($contacts->max('id') ?? 0),
+            'contact' => 0,
         ];
 
-        $latestId = max($latestIds['booking'], $latestIds['contact']);
+        $latestId = $latestIds['booking'];
 
         return response()->json([
             'items' => $items,

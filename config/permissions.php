@@ -83,13 +83,6 @@ return [
         'delete_promotion' => 'Xóa khuyến mãi',
     ],
 
-    'Tin tức' => [
-        'view_news' => 'Xem tin tức',
-        'create_news' => 'Thêm tin tức',
-        'update_news' => 'Sửa tin tức',
-        'delete_news' => 'Xóa tin tức',
-    ],
-
     'Nhập hàng' => [
         'view_import' => 'Xem phiếu nhập',
         'create_import' => 'Thêm phiếu nhập',
@@ -137,10 +130,5 @@ return [
     'Phân tích' => [
         'view_sales_analysis'   => 'Xem phân tích bán hàng',
         'view_product_analysis' => 'Xem phân tích hàng hóa',
-    ],
-
-    'Liên hệ' => [
-        'view_contact'   => 'Xem liên hệ',
-        'update_contact'   => 'Cập nhật trạng thái liên hệ',
     ],
 ];

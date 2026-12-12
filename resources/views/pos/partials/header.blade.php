@@ -27,7 +27,6 @@
                 <div class="notify-tabs">
                     <button type="button" class="notify-tab active" data-filter="all">Tất cả</button>
                     <button type="button" class="notify-tab" data-filter="booking">Đặt bàn</button>
-                    <button type="button" class="notify-tab" data-filter="contact">Liên hệ</button>
                 </div>
                 <div class="notify-list" id="notifyList">
                     <div class="notify-empty">Chưa có thông báo.</div>
@@ -48,9 +47,6 @@
                 @endcan
                 @can('view_promotion')
                     <a href="{{ url('/pos/promotion') }}">Quản lý khuyến mãi</a>
-                @endcan
-                @can('view_news')
-                    <a href="{{ url('/pos/news') }}">Quản lý tin tức</a>
                 @endcan
             </div>
         </div>
@@ -237,10 +233,6 @@
                 </ul>
             </li>
         @endcanany
-
-        @can('view_contact')
-            <li><a href="{{ url('/pos/contact') }}">Liên hệ</a></li>
-        @endcan
     </ul>
     <ul class="nav-right">
         <li><a href="{{ url('/pos/booking') }}"><i class="fas fa-calendar-check" style="margin-right: 6px;"></i>Lễ Tân</a></li>

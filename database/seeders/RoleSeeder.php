@@ -54,7 +54,6 @@ class RoleSeeder extends Seeder
 
                     'view_report',
                     'view_analysis',
-                    'view_contact',
                 ],
             ],
             [
@@ -100,7 +99,6 @@ class RoleSeeder extends Seeder
 
                     'view_report',
                     'view_analysis',
-                    'view_contact',
                 ],
             ],
             [
@@ -126,7 +124,6 @@ class RoleSeeder extends Seeder
 
                     'view_report',
                     'view_analysis',
-                    'view_contact',
                 ],
             ],
             [
