@@ -30,7 +30,6 @@ class AuthServiceProvider extends ServiceProvider
             'view_dashboard' => ['Admin', 'Quản Lý', 'Kế Toán', 'Bảo Vệ', 'Bếp Trưởng', 'Bếp Phó', 'Nhân Viên Bàn', 'Nhân viên Phục Vụ', 'Tạp Vụ', 'Chảo', 'Thớt', 'Chảo Non', 'Phụ Bếp'],
 
             'manage_role' => ['Admin'],
-            'manage_website_settings' => ['Admin', 'Quản Lý'],
 
             'view_product' => ['Admin', 'Quản Lý', 'Kế Toán', 'Bếp Trưởng'],
             'create_product' => ['Admin', 'Quản Lý'],
@@ -87,11 +86,6 @@ class AuthServiceProvider extends ServiceProvider
             'update_promotion' => ['Admin', 'Quản Lý'],
             'delete_promotion' => ['Admin', 'Quản Lý'],
 
-            'view_news' => ['Admin', 'Quản Lý', 'Kế Toán'],
-            'create_news' => ['Admin', 'Quản Lý'],
-            'update_news' => ['Admin', 'Quản Lý'],
-            'delete_news' => ['Admin', 'Quản Lý'],
-
             'view_import' => ['Admin', 'Quản Lý', 'Kế Toán', 'Bếp Trưởng', 'Bếp Phó'],
             'create_import' => ['Admin', 'Quản Lý', 'Kế Toán'],
             'delete_import' => ['Admin', 'Quản Lý'],
@@ -125,9 +119,6 @@ class AuthServiceProvider extends ServiceProvider
 
             'view_sales_analysis' => ['Admin', 'Quản Lý', 'Kế Toán'],
             'view_product_analysis' => ['Admin', 'Quản Lý', 'Kế Toán'],
-
-            'view_contact' => ['Admin', 'Quản Lý', 'Kế Toán'],
-            'update_contact' => ['Admin', 'Quản Lý'],
         ];
 
         foreach ($permissions as $permission => $roles) {
@@ -203,11 +194,6 @@ class AuthServiceProvider extends ServiceProvider
         'update_promotion',
         'delete_promotion',
 
-        'view_news',
-        'create_news',
-        'update_news',
-        'delete_news',
-
         'view_import',
         'create_import',
         'delete_import',
@@ -240,9 +226,6 @@ class AuthServiceProvider extends ServiceProvider
         'view_staff_report',
 
         'view_analysis',
-
-        'view_contact',
-        'update_contact',
     ];
 
     protected $staffPermissions = [

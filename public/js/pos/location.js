@@ -289,25 +289,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const locationTimeEndInput = document.getElementById("location_time_end");
     const locationStatusSelect = document.getElementById("location_status");
     const locationMapUrlInput = document.getElementById("location_map_url");
-    const detailSummaryInput = document.getElementById("detail_summary");
-    const detailIntroTitleInput = document.getElementById("detail_intro_title");
-    const detailIntroContentInput = document.getElementById("detail_intro_content");
-    const detailMenuTitleInput = document.getElementById("detail_menu_title");
-    const detailClosingTitleInput = document.getElementById("detail_closing_title");
-    const detailClosingContentInput = document.getElementById("detail_closing_content");
-    const detailAddressInput = document.getElementById("detail_address");
-    const detailHotlineInput = document.getElementById("detail_hotline");
-    const detailRatingInput = document.getElementById("detail_rating");
-    const detailReviewCountInput = document.getElementById("detail_review_count");
-    const detailWebsiteUrlInput = document.getElementById("detail_website_url");
-    const detailFacebookUrlInput = document.getElementById("detail_facebook_url");
-    const detailTiktokUrlInput = document.getElementById("detail_tiktok_url");
-    const detailBookingNoteInput = document.getElementById("detail_booking_note");
-    const detailParkingNoteInput = document.getElementById("detail_parking_note");
-    const detailOpenNoteInput = document.getElementById("detail_open_note");
-    const sectionsList = document.getElementById("locationSectionsList");
-    const sectionTemplate = document.getElementById("locationSectionTemplate");
-    const addLocationSectionBtn = document.getElementById("addLocationSectionBtn");
 
     const normalizeTimeValue = (value) => {
         if (!value) return "";
@@ -332,102 +313,6 @@ document.addEventListener("DOMContentLoaded", function () {
         fileInput: document.getElementById("locationImageInput"),
         pathInput: document.getElementById("location_thumbnail")
     });
-    const detailLogoManager = createImageManager({
-        previewImage: document.getElementById("detailLogoPreviewImage"),
-        placeholderText: document.getElementById("detailLogoAddImageText"),
-        removeButton: document.getElementById("detailLogoRemoveImageBtn"),
-        chooseButton: document.getElementById("detailLogoChooseImage"),
-        fileInput: document.getElementById("detailLogoImageInput"),
-        pathInput: document.getElementById("detail_logo_image")
-    });
-    const detailCoverManager = createImageManager({
-        previewImage: document.getElementById("detailCoverPreviewImage"),
-        placeholderText: document.getElementById("detailCoverAddImageText"),
-        removeButton: document.getElementById("detailCoverRemoveImageBtn"),
-        chooseButton: document.getElementById("detailCoverChooseImage"),
-        fileInput: document.getElementById("detailCoverImageInput"),
-        pathInput: document.getElementById("detail_cover_image")
-    });
-    const detailMenuManager = createImageManager({
-        previewImage: document.getElementById("detailMenuPreviewImage"),
-        placeholderText: document.getElementById("detailMenuAddImageText"),
-        removeButton: document.getElementById("detailMenuRemoveImageBtn"),
-        chooseButton: document.getElementById("detailMenuChooseImage"),
-        fileInput: document.getElementById("detailMenuImageInput"),
-        pathInput: document.getElementById("detail_menu_image")
-    });
-
-    function refreshSectionHeadings() {
-        Array.from(sectionsList?.querySelectorAll(".detail-section-card") || []).forEach((card, index) => {
-            const heading = card.querySelector(".detail-section-head h5");
-            if (heading) {
-                heading.textContent = `Block nội dung ${index + 1}`;
-            }
-        });
-    }
-
-    function createSectionCard(section = {}) {
-        if (!sectionTemplate || !sectionsList) {
-            return null;
-        }
-        const fragment = sectionTemplate.content.cloneNode(true);
-        const card = fragment.querySelector(".detail-section-card");
-        const imageManager = createImageManager({
-            previewImage: card.querySelector(".section-preview-image"),
-            placeholderText: card.querySelector(".section-add-image-text"),
-            removeButton: card.querySelector(".section-remove-image-btn"),
-            chooseButton: card.querySelector(".section-choose-image-btn"),
-            fileInput: card.querySelector(".section-image-input"),
-            pathInput: card.querySelector(".section-image-path-input")
-        });
-
-        card.querySelector(".section-title-input").value = section.title || "";
-        card.querySelector(".section-content-input").value = section.content || "";
-        card.querySelector(".section-sort-order-input").value =
-            section.sort_order !== undefined && section.sort_order !== null ? section.sort_order : "";
-        imageManager.setStored(section.image || "");
-        card._imageManager = imageManager;
-
-        card.querySelector(".section-remove-btn")?.addEventListener("click", () => {
-            card.remove();
-            refreshSectionHeadings();
-        });
-
-        sectionsList.appendChild(card);
-        refreshSectionHeadings();
-        return card;
-    }
-
-    function renderSections(sections = []) {
-        if (!sectionsList) {
-            return;
-        }
-        sectionsList.innerHTML = "";
-        sections.forEach((section) => createSectionCard(section));
-    }
-
-    function resetDetailFields() {
-        detailSummaryInput.value = "";
-        detailIntroTitleInput.value = "";
-        detailIntroContentInput.value = "";
-        detailMenuTitleInput.value = "";
-        detailClosingTitleInput.value = "";
-        detailClosingContentInput.value = "";
-        detailAddressInput.value = "";
-        detailHotlineInput.value = "";
-        detailRatingInput.value = "";
-        detailReviewCountInput.value = "";
-        detailWebsiteUrlInput.value = "";
-        detailFacebookUrlInput.value = "";
-        detailTiktokUrlInput.value = "";
-        detailBookingNoteInput.value = "";
-        detailParkingNoteInput.value = "";
-        detailOpenNoteInput.value = "";
-        detailLogoManager.clear();
-        detailCoverManager.clear();
-        detailMenuManager.clear();
-        renderSections([]);
-    }
 
     function resetLocationForm() {
         locationForm.reset();
@@ -443,7 +328,6 @@ document.addEventListener("DOMContentLoaded", function () {
         locationStatusSelect.value = "active";
         locationMapUrlInput.value = "";
         locationImageManager.clear();
-        resetDetailFields();
         syncLocationSelects();
     }
 
@@ -789,7 +673,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
             const location = data.data;
-            const detail = location.detail || {};
             locationIdInput.value = location.id;
             locationCodeInput.value = location.code || "";
             locationNameInput.value = location.name || "";
@@ -804,26 +687,6 @@ document.addEventListener("DOMContentLoaded", function () {
             if (locationMapUrlInput) {
                 locationMapUrlInput.value = location.map_url || "";
             }
-            detailSummaryInput.value = detail.summary || "";
-            detailIntroTitleInput.value = detail.intro_title || "";
-            detailIntroContentInput.value = detail.intro_content || "";
-            detailMenuTitleInput.value = detail.menu_title || "";
-            detailClosingTitleInput.value = detail.closing_title || "";
-            detailClosingContentInput.value = detail.closing_content || "";
-            detailAddressInput.value = detail.address || "";
-            detailHotlineInput.value = detail.hotline || "";
-            detailRatingInput.value = detail.rating || "";
-            detailReviewCountInput.value = detail.review_count || "";
-            detailWebsiteUrlInput.value = detail.website_url || "";
-            detailFacebookUrlInput.value = detail.facebook_url || "";
-            detailTiktokUrlInput.value = detail.tiktok_url || "";
-            detailBookingNoteInput.value = detail.booking_note || "";
-            detailParkingNoteInput.value = detail.parking_note || "";
-            detailOpenNoteInput.value = detail.open_note || "";
-            detailLogoManager.setStored(detail.logo_image || "");
-            detailCoverManager.setStored(detail.cover_image || "");
-            detailMenuManager.setStored(detail.menu_image || "");
-            renderSections(detail.sections || []);
             if (typeof syncLocationSelects === "function") {
                 syncLocationSelects();
             }
@@ -860,10 +723,6 @@ document.addEventListener("DOMContentLoaded", function () {
         openLocationForm(false);
     });
 
-    addLocationSectionBtn?.addEventListener("click", () => {
-        createSectionCard({});
-    });
-
     locationSaveBtn?.addEventListener("click", async () => {
         const id = locationIdInput.value;
         const payload = {
@@ -898,57 +757,6 @@ document.addEventListener("DOMContentLoaded", function () {
         } else {
             formData.append("thumbnail", locationImageManager.getPath());
         }
-
-        formData.append("detail[summary]", detailSummaryInput.value.trim());
-        formData.append("detail[intro_title]", detailIntroTitleInput.value.trim());
-        formData.append("detail[intro_content]", detailIntroContentInput.value.trim());
-        formData.append("detail[menu_title]", detailMenuTitleInput.value.trim());
-        formData.append("detail[closing_title]", detailClosingTitleInput.value.trim());
-        formData.append("detail[closing_content]", detailClosingContentInput.value.trim());
-        formData.append("detail[address]", detailAddressInput.value.trim());
-        formData.append("detail[hotline]", detailHotlineInput.value.trim());
-        formData.append("detail[rating]", detailRatingInput.value.trim());
-        formData.append("detail[review_count]", detailReviewCountInput.value.trim());
-        formData.append("detail[website_url]", detailWebsiteUrlInput.value.trim());
-        formData.append("detail[facebook_url]", detailFacebookUrlInput.value.trim());
-        formData.append("detail[tiktok_url]", detailTiktokUrlInput.value.trim());
-        formData.append("detail[booking_note]", detailBookingNoteInput.value.trim());
-        formData.append("detail[parking_note]", detailParkingNoteInput.value.trim());
-        formData.append("detail[open_note]", detailOpenNoteInput.value.trim());
-        formData.append("detail[logo_image]", detailLogoManager.getPath());
-        formData.append("detail[cover_image]", detailCoverManager.getPath());
-        formData.append("detail[menu_image]", detailMenuManager.getPath());
-
-        if (detailLogoManager.getFile()) {
-            formData.append("detail_logo_image_file", detailLogoManager.getFile());
-        }
-        if (detailCoverManager.getFile()) {
-            formData.append("detail_cover_image_file", detailCoverManager.getFile());
-        }
-        if (detailMenuManager.getFile()) {
-            formData.append("detail_menu_image_file", detailMenuManager.getFile());
-        }
-
-        Array.from(sectionsList?.querySelectorAll(".detail-section-card") || []).forEach((card, index) => {
-            const title = card.querySelector(".section-title-input")?.value.trim() || "";
-            const content = card.querySelector(".section-content-input")?.value.trim() || "";
-            const sortOrder = card.querySelector(".section-sort-order-input")?.value.trim() || "";
-            const imageManager = card._imageManager;
-            const imagePath = imageManager ? imageManager.getPath() : "";
-            const imageFile = imageManager ? imageManager.getFile() : null;
-
-            if (!title && !content && !imagePath && !imageFile) {
-                return;
-            }
-
-            formData.append(`sections[${index}][title]`, title);
-            formData.append(`sections[${index}][content]`, content);
-            formData.append(`sections[${index}][sort_order]`, sortOrder);
-            formData.append(`sections[${index}][image]`, imagePath);
-            if (imageFile) {
-                formData.append(`section_image_files[${index}]`, imageFile);
-            }
-        });
 
         try {
             const res = await fetch(url, {

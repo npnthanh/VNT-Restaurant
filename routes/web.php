@@ -2,9 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\MenuController;
-use App\Http\Controllers\CustomerBookingController;
 
 use App\Http\Controllers\KiotController;
 use App\Http\Controllers\CashierController;
@@ -24,7 +21,6 @@ use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\StaffController;
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\PromotionTypeController;
 use App\Http\Controllers\DailyReportController;
@@ -38,46 +34,14 @@ use App\Http\Controllers\WorkShiftController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\PayrollController;
-use App\Http\Controllers\NewsController;
 use App\Http\Controllers\VnpayController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-// Standalone customer website administration.
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/login', [\App\Http\Controllers\WebsiteAdminAuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [\App\Http\Controllers\WebsiteAdminAuthController::class, 'login'])
-        ->middleware('throttle:website-admin-login')->name('login.submit');
-    Route::middleware('auth:staff')->group(function () {
-        Route::post('/logout', [\App\Http\Controllers\WebsiteAdminAuthController::class, 'logout'])->name('logout');
-        Route::middleware('can:manage_website_settings')->group(function () {
-            Route::get('/', fn () => redirect()->route('admin.website-settings.edit'))->name('home');
-            Route::get('/website-settings', [\App\Http\Controllers\WebsiteSettingsController::class, 'edit'])->name('website-settings.edit');
-            Route::put('/website-settings', [\App\Http\Controllers\WebsiteSettingsController::class, 'update'])->name('website-settings.update');
-        });
-    });
-});
+// The root URL goes straight to the CRM (login redirects if not signed in).
+Route::redirect('/', '/pos/kiot')->name('home');
 
-// USER PAGE    
-Route::get('/', [UserController::class, 'home'])->name('home');
-
-Route::get('/menu', [UserController::class, 'menu'])->name('menu');
-Route::get('/menu/filter/{categoryId}', [MenuController::class, 'filter'])
-    ->where('categoryId', '.*');
-
-Route::get('/location', [UserController::class, 'location'])->name('location');
-Route::get('/location/{slug}', [UserController::class, 'locationShow'])->name('location.show');
-
-Route::get('/news', [UserController::class, 'news'])->name('news');
-Route::get('/news/{news:slug}', [UserController::class, 'newsShow'])->name('news.show');
-
-Route::get('/contact', [UserController::class, 'contact'])->name('contact');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
-
-Route::get('/booking', [CustomerBookingController::class, 'index'])
-    ->name('customer.booking');
-Route::post('/booking/store', [CustomerBookingController::class, 'store']);
-
+// VNPay callbacks for payments created from the cashier screen.
 Route::get('/vnpay/return', [VnpayController::class, 'return'])->name('vnpay.return');
 Route::get('/vnpay/ipn', [VnpayController::class, 'ipn'])->name('vnpay.ipn');
 
@@ -323,10 +287,6 @@ Route::prefix('pos')->middleware('auth:staff')->group(function () {
     Route::delete('/role/delete/{id}', [RoleController::class, 'destroy'])->middleware('can:view_staff')
         ->name('role.delete');
 
-    //CONTACT
-    Route::get('/contact', [ContactController::class, 'index'])->name('pos.contact')->middleware('can:view_contact');
-    Route::post('/contact/update-status/{id}', [ContactController::class, 'updateStatus'])->name('contact.update')->middleware('can:view_contact');
-
     //REPORT
     Route::get('/daily-report', [DailyReportController::class, 'index'])->name('pos.daily-report')->middleware('can:view_daily_report');
     Route::post('/daily-report/close', [DailyReportController::class, 'closeDay'])->name('pos.daily-report.close')->middleware('can:view_daily_report');
@@ -350,12 +310,5 @@ Route::prefix('pos')->middleware('auth:staff')->group(function () {
     Route::post('/promotion-type', [PromotionTypeController::class, 'store'])->name('promotion_type.store')->middleware('can:view_promotion');
     Route::put('/promotion-type/{id}', [PromotionTypeController::class, 'update'])->name('promotion_type.update')->middleware('can:view_promotion');
     Route::delete('/promotion-type/{id}', [PromotionTypeController::class, 'destroy'])->name('promotion_type.destroy')->middleware('can:view_promotion');
-
-    Route::get('/news', [NewsController::class, 'index'])->name('pos.news')->middleware('can:view_news');
-    Route::get('/news/{id}', [NewsController::class, 'show'])->name('news.admin.show')->middleware('can:view_news');
-    Route::post('/news', [NewsController::class, 'store'])->name('news.admin.store')->middleware('can:create_news');
-    Route::put('/news/{id}', [NewsController::class, 'update'])->name('news.admin.update')->middleware('can:update_news');
-    Route::delete('/news/{id}', [NewsController::class, 'destroy'])->name('news.admin.delete')->middleware('can:delete_news');
-
 });
 
